@@ -1,11 +1,13 @@
 <?php
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         setcookie("cor_usuario", $_POST["cor"], time()+3600);
+        setcookie("idioma_usuario", $_POST["idioma"], time()+3600);
         header("Location: index.php");
         exit();
     }
 
     $cor_fundo = isset($_COOKIE["cor_usuario"]) ? $_COOKIE["cor_usuario"] : "FFFFFF";
+    $idioma = isset($_COOKIE["idioma_usuario"]) ? $_COOKIE["idioma_usuario"] : "PT-BR";
 ?>
 
 <!DOCTYPE html>
@@ -21,6 +23,11 @@
     <form method="POST" action="">
         <label for="cor">Escolha a cor desejada: </label>
         <input type="color" name="cor" value="<?php echo $cor_fundo; ?>;"><br><br>
+        <label for="idioma">Escolha o idioma desejado: </label>
+        <select name="idioma">
+            <option value="PT">Portuguese</option>
+            <option value="EN">English</option>
+        </select>
         <button type="submit">Aplicar</button>
     </form>
     <br><br>
